@@ -1,0 +1,28 @@
+---
+- name: Download Kafka archive and extract
+  hosts: managed
+  become: true
+  vars:
+    download_url: "https://archive.apache.org/dist/kafka/3.7.0/kafka_2.13-3.7.0.tgz"
+    archive_dest: "/tmp/kafka_2.13-3.7.0.tgz"
+    extract_dir: "/opt/kafka"
+
+  tasks:
+    - name: Create extraction directory
+      ansible.builtin.file:
+        path: "{{ extract_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Download Kafka archive
+      ansible.builtin.get_url:
+        url: "{{ download_url }}"
+        dest: "{{ archive_dest }}"
+        mode: '0644'
+
+    - name: Extract Kafka archive
+      ansible.builtin.unarchive:
+        src: "{{ archive_dest }}"
+        dest: "{{ extract_dir }}"
+        remote_src: true
+        creates: "{{ extract_dir }}/kafka_2.13-3.7.0"
