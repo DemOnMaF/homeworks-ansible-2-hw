@@ -85,6 +85,8 @@
 
 <summary>Ответ</summary>
 
+![image](img/02.png)
+
 </details>
 
 3. Изменить приветствие системы (motd) при входе на любое другое. Пожалуйста, в этом задании используйте переменную для задания приветствия. Переменную можно задавать любым удобным способом.
@@ -92,6 +94,29 @@
 <details>
 
 <summary>Ответ</summary>
+
+![image](img/03.png)
+
+
+```yaml
+- name: Change MOTD banner
+  hosts: managed
+  become: true
+  vars:
+    custom_motd: "Welcome to {{ inventory_hostname }}. Authorized access only."
+
+  tasks:
+    - name: Write custom MOTD
+      ansible.builtin.copy:
+        content: "{{ custom_motd }}\n"
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: '0644'
+
+```
+
+</details>
 
 </details>
 
