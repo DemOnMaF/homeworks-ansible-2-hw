@@ -47,7 +47,6 @@
 
 
 ```yaml
-
 - name: Download Kafka archive and extract
   hosts: managed
   become: true
