@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>System Info</title></head>
+<body>
+  <h1>System Information</h1>
+  <ul>
+    <li><strong>CPU:</strong> {{ ansible_processor_vcpus }} vCPU</li>
+    <li><strong>RAM:</strong> {{ (ansible_memtotal_mb / 1024) | round(1) }} GB</li>
+    <li><strong>First HDD (root fs):</strong> {{ ansible_mounts | selectattr('mount', 'equalto', '/') | map(attribute='size_total') | first | default(0) | human_readable }}</li>
+    <li><strong>IP Address:</strong> {{ ansible_facts['enp0s8']['ipv4']['address'] | default('N/A') }}</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,4 @@
+- name: Restart Apache
+  ansible.builtin.systemd:
+    name: "{{ apache_service }}"
+    state: restarted

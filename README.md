@@ -154,6 +154,7 @@
         owner: root
         group: root
         mode: '0644'
+```
 
 </details>
 
@@ -176,6 +177,11 @@
 <details>
 
 <summary>Ответ</summary>
+
+![image](img/05.1.png)
+
+![image](img/05.2.png)
+
 
 </details>
 

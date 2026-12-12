@@ -1,0 +1,31 @@
+- name: Install Apache
+  ansible.builtin.package:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Deploy index.html from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: '0644'
+  notify: Restart Apache
+
+- name: Ensure Apache is started and enabled
+  ansible.builtin.systemd:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: true
+
+- name: Open port 80 (ufw)
+  community.general.ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+  when: ansible_os_family == 'Debian'
+  ignore_errors: true
+
+- name: Verify website returns 200
+  ansible.builtin.uri:
+    url: "http://{{ ansible_facts['enp0s8']['ipv4']['address'] | default('127.0.0.1') }}/"
+    return_content: false
+    status_code: 200
