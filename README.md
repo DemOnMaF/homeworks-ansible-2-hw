@@ -118,8 +118,6 @@
 
 </details>
 
-</details>
-
 ---
 
 ### Задание 2
@@ -131,6 +129,31 @@
 <details>
 
 <summary>Ответ</summary>
+
+![image](img/04.png)
+
+
+```yaml
+- name: Enhanced MOTD with system info
+  hosts: managed
+  become: true
+  vars:
+    greeting: "Have a nice day, system administrator!"
+
+  tasks:
+    - name: Write enhanced MOTD
+      ansible.builtin.copy:
+        content: |
+          ============================================
+          Hostname : {{ ansible_hostname }}
+          IP Address: {{ ansible_facts['enp0s8']['ipv4']['address'] | default('N/A') }}
+          ============================================
+          {{ greeting }}
+          ============================================
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: '0644'
 
 </details>
 
